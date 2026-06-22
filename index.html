@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Kamu ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fde9f0 0%, #ffd9e5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* ----- HATI JATUH (lebih gemoy & variatif) ----- */
+    .heart-rain {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 28px;
+      animation: drop linear forwards;
+      opacity: 0.9;
+      filter: drop-shadow(0 4px 6px rgba(255, 80, 120, 0.3));
+    }
+
+    @keyframes drop {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      10% { opacity: 1; transform: translateY(10vh) rotate(20deg) scale(1); }
+      90% { opacity: 1; }
+      100% { transform: translateY(115vh) rotate(360deg) scale(0.4); opacity: 0; }
+    }
+
+    /* ----- AMPLOP GEMOY (dengan bingkai & aksen) ----- */
+    #envelope-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: radial-gradient(circle at 30% 30%, #ffb3c6, #ff8ba7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      backdrop-filter: blur(2px);
+    }
+
+    .envelope-container {
+      background: rgba(255, 245, 245, 0.3);
+      padding: 30px 30px 40px;
+      border-radius: 80px 80px 40px 40px;
+      box-shadow: 0 20px 40px rgba(255, 60, 100, 0.3);
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      transform: rotate(-2deg);
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-container:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 210px;
+      background: #ffe2eb;
+      border-radius: 20px 20px 12px 12px;
+      box-shadow: 0 12px 0 #d47b8f, 0 15px 30px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      border: 3px solid white;
+    }
+
+    .envelope:active {
+      transform: scale(0.96);
+    }
+
+    /* penutup amplop (segitiga) */
+    .flap {
+      position: absolute;
+      top: -2px;
+      left: -3px;
+      width: calc(100% + 6px);
+      height: 100%;
+      background: #ffd1df;
+      border-radius: 20px 20px 0 0;
+      clip-path: polygon(0 0, 100% 0, 50% 55%);
+      transform-origin: top;
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 4;
+      border: 3px solid white;
+      border-bottom: none;
+      box-shadow: inset 0 -8px 8px rgba(255, 255, 255, 0.6);
+    }
+
+    .pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffb7c9;
+      border-radius: 0 0 12px 12px;
+      clip-path: polygon(0 30%, 50% 80%, 100% 30%, 100% 100%, 0 100%);
+      z-index: 3;
+      border: 3px solid white;
+      border-top: none;
+    }
+
+    .envelope .text {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -30%);
+      font-family: 'Fredoka One', cursive;
+      color: white;
+      font-size: 2rem;
+      text-shadow: 0 4px 0 #b34a62, 0 6px 12px rgba(0,0,0,0.2);
+      z-index: 6;
+      letter-spacing: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 2px solid rgba(255,255,255,0.3);
+      white-space: nowrap;
+    }
+
+    .envelope .subtext {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 6;
+      background: rgba(255, 120, 150, 0.3);
+      padding: 4px 16px;
+      border-radius: 30px;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255,255,255,0.2);
+      letter-spacing: 1px;
+    }
+
+    /* amplop terbuka */
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* ----- KONTEN UTAMA (kartu gemoy) ----- */
+    #content {
+      display: none;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      animation: popIn 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8) translateY(40px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* slider dengan bingkai lucu */
+    .slider {
+      width: 100%;
+      max-width: 650px;
+      height: 360px;
+      margin: 0 auto 25px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 40px 40px 40px 40px;
+      box-shadow: 0 16px 30px rgba(255, 80, 120, 0.25), 0 0 0 6px white, 0 0 0 10px #ffb3c6;
+      border: 4px solid #ff8ba7;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.05) rotate(1deg);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      filter: brightness(1.03);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* kartu surat glassmorphism + aksen gemoy */
+    .card {
+      width: 100%;
+      max-width: 650px;
+      margin: 0 auto;
+      background: rgba(255, 240, 245, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 35px 28px 40px;
+      border-radius: 50px 50px 50px 50px;
+      box-shadow: 0 20px 40px rgba(255, 80, 120, 0.15), 0 0 0 2px rgba(255, 255, 255, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      text-align: center;
+      position: relative;
+    }
+
+    .card::before {
+      content: '🌸';
+      position: absolute;
+      top: -18px;
+      left: 20px;
+      font-size: 40px;
+      filter: drop-shadow(0 8px 10px rgba(255, 80, 120, 0.3));
+      transform: rotate(-15deg);
+    }
+
+    .card::after {
+      content: '🌷';
+      position: absolute;
+      bottom: -15px;
+      right: 20px;
+      font-size: 44px;
+      filter: drop-shadow(0 8px 10px rgba(255, 80, 120, 0.3));
+      transform: rotate(15deg);
+    }
+
+    .card h2 {
+      font-family: 'Fredoka One', cursive;
+      color: #b3415b;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 12px rgba(255, 80, 120, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card h2 span {
+      background: #ffe2eb;
+      padding: 0 16px;
+      border-radius: 60px;
+      font-size: 2rem;
+      line-height: 1.4;
+      border: 2px solid white;
+    }
+
+    #typing {
+      text-align: left;
+      line-height: 2;
+      color: #3d2a30;
+      font-size: 1.08rem;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 20px 24px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      white-space: pre-wrap;
+      box-shadow: inset 0 4px 10px rgba(255, 200, 210, 0.3);
+      font-weight: 500;
+    }
+
+    /* tombol makin gemoy */
+    .love-btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 18px 40px;
+      border: none;
+      border-radius: 60px;
+      background: linear-gradient(135deg, #ff6b8a, #ff4d6d);
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 12px 25px rgba(255, 77, 109, 0.5);
+      transition: all 0.25s ease;
+      border: 3px solid white;
+      letter-spacing: 1px;
+      font-family: 'Fredoka One', cursive;
+      transform: rotate(-1deg);
+    }
+
+    .love-btn:hover {
+      transform: translateY(-6px) scale(1.04) rotate(0deg);
+      box-shadow: 0 20px 35px rgba(255, 77, 109, 0.7);
+      background: linear-gradient(135deg, #ff4d6d, #ff2e5a);
+    }
+
+    .love-btn:active {
+      transform: scale(0.94) rotate(1deg);
+    }
+
+    /* stiker lucu floating (opsional) */
+    .sticker {
+      position: fixed;
+      font-size: 32px;
+      opacity: 0.2;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* responsif */
+    @media (max-width: 550px) {
+      .envelope { width: 260px; height: 180px; }
+      .envelope .text { font-size: 1.3rem; white-space: normal; padding: 4px 14px; top: 25%; }
+      .slider { height: 250px; }
+      .card h2 { font-size: 1.8rem; }
+      #typing { font-size: 0.95rem; padding: 16px; }
+      .love-btn { font-size: 1rem; padding: 14px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- background stiker lucu (hiasan) -->
+  <div class="sticker" style="top:10%; left:5%; font-size:70px; opacity:0.15;">🌸</div>
+  <div class="sticker" style="bottom:10%; right:3%; font-size:90px; opacity:0.12;">🌼</div>
+  <div class="sticker" style="top:40%; right:8%; font-size:50px; opacity:0.1;">🍬</div>
+
+  <audio id="romantic-music" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- AMPLOP GEMOY -->
+  <div id="envelope-wrapper">
+    <div class="envelope-container">
+      <div class="envelope" id="myEnvelope" onclick="openLetter()">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="text">💌 Untuk Kamu</div>
+        <div class="subtext">✨ klik aku dong ✨</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <div id="content">
+    <div class="slider">
+      <img src="foto1.jpeg" class="slide active" alt="Momen Kita 1">
+      <img src="foto2.jpeg" class="slide" alt="Momen Kita 2">
+      <img src="foto3.jpeg" class="slide" alt="Momen Kita 3">
+      <img src="foto4.jpeg" class="slide" alt="Momen Kita 4">
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>💞</span> Maafin Aku Ya <span>🥺</span>
+      </h2>
+      <div id="typing"></div>
+      <a href="https://forms.gle/MhCWJGYr4r2wPrAr9" target="_blank" class="love-btn">
+        💌 Balas Suratku 💌
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // ===== BUKA AMPLOP + MUSIK =====
+    function openLetter() {
+      const envelope = document.getElementById('myEnvelope');
+      const music = document.getElementById('romantic-music');
+      const wrapper = document.getElementById('envelope-wrapper');
+      const content = document.getElementById('content');
+
+      // putar musik (jika diizinkan)
+      music.play().catch(() => {});
+
+      // buka amplop (animasi flap)
+      envelope.classList.add('open');
+
+      // setelah flap terbuka, hilangkan amplop dengan efek
+      setTimeout(() => {
+        wrapper.style.opacity = '0';
+        wrapper.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          wrapper.style.display = 'none';
+          content.style.display = 'block';
+          typeWriter(); // mulai ngetik
+        }, 700);
+      }, 1000);
+    }
+
+    // ===== SLIDER FOTO (otomatis) =====
+    let slides = document.querySelectorAll('.slide');
+    let current = 0;
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 3700);
+
+    // ===== EFEK MENGETIK (lebih lembut) =====
+    const letterText = `Hai Sayang 💕
+
+Haii sayanggg nya akuhh❤️
+
+Aku mungkin ga selalu pandai ngungkapin semuanya dengan kata², tapi ada satu hal yg selalu ingin aku tahu(aku sangat bersyukur karena ada kamu di hidupku😊). 
+
+Timakasih udah bertahan sejauh ini, timakasih udah mau nerima kurangky, ngadepin sifat aku dan tetep bertahan serta memilih untuk berjalan bersama ku. Aku sadar masih banyak banget kekurangan, masih banyak salah yg aku buat, masi sering bikin kamu kecewa, aku sangat jauh sekali dari pasangan yg sempurna. Tapi aku mohon kamu percaya setiap hari aku selalu berusaha buat jadi orang yg lebih baik buatmu. Aku gapernah minta hubungan kita selalu berjalan dengan mudah. Akan ada hari² yg berat, kesalahpahaman, dan masalah yg dateng beegantian. Namun selama kita masih mau saling menggenggam, saling mendengar, saling memperjuangkan, aku yakin kita bisa lewati ini semua. Aku ingin tetep jadi rumah mu setelah hari yg melelahkan. Menjadi orang yg kamu cari untuk bercerita, merayakan kebahagiaan mu, dan menemani saat dunia terasa tak baik² ajaa. 
+
+Kalo suatu hari nanti aku terlihat kurang sempurna, jangan pernah ragu buat ingetin aku, bahkan kalo kamu marah sama aku kamu boleh marahin aku, kamu boleh ngatur aku, kamu boleh pukul aku. Karena hubungan bukan tentang mencari yg sempurna, tapi 2 orang yg trus belajar untuk saling melengkapi. 
+Aku gatau bakalan ada apa di masa depan, tapi yg aku tau hari ini, besok san selama aku bisa hidup, aku akan tetap memilih kamu. Karena dari sekian banyak orang yg pernah hadir dalam hidupku, kamulah yg membuar kata "rumah" Beneran terasa nyata. 
+
+Aku mohon kamu tetap disini ya sayanggg. Ayo kita tumbuh bersama, perbaiki yg kurang bersama, dan wujudin semua mimpi yg pernah kita ceritakan satu sama lain. 
+
+Aku sayang sama kamu lebih dari kata yg bisa amu jelaskan oleh kata² dan aku buat ini benar² tulus dari hatiku🤍❤️💓💘 🥺❤️
+
+Dari,
+Orang yang selalu mikirin kamu.`;
+
+    let idx = 0;
+    function typeWriter() {
+      const el = document.getElementById('typing');
+      if (idx < letterText.length) {
+        el.innerHTML += letterText.charAt(idx);
+        idx++;
+        setTimeout(typeWriter, 32);
+      } else {
+        // pas selesai, tambahkan efek kecil
+        el.innerHTML += ' 🌷';
+      }
+    }
+
+    // ===== HATI BERJATUHAN (makin gemoy) =====
+    function createHeartRain() {
+      const el = document.createElement('div');
+      el.classList.add('heart-rain');
+      const icons = ['❤️', '💖', '🌸', '💗', '✨', '🌺', '🍭', '💕', '💝', '🦋'];
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (Math.random() * 24 + 20) + 'px';
+      el.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      el.style.animationDelay = (Math.random() * 2) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 8000);
+    }
+
+    setInterval(createHeartRain, 280);
+  </script>
+</body>
+</html>
